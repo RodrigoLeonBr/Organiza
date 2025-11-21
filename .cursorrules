@@ -1,0 +1,213 @@
+# Diretrizes de Análise e Melhorias de Código
+
+## 1. Identificação de Código Duplicado (DRY)
+
+Sempre que analisar o código, identifique padrões de código duplicados no projeto. Procure por:
+- Funções, componentes ou blocos de código que aparecem em vários lugares com pouca ou nenhuma alteração
+- Lógica repetida que poderia ser extraída
+
+**Ações sugeridas:**
+- Sugerir refatorações para criar componentes reutilizáveis
+- Criar hooks personalizados para lógica compartilhada
+- Extrair funções utilitárias para substituir duplicação
+- Seguir o princípio DRY (Don't Repeat Yourself)
+- Explicar os benefícios de cada refatoração proposta
+
+---
+
+## 2. Limpeza de Código Não Utilizado
+
+Analise o projeto e identifique elementos não utilizados:
+
+1. **Componentes órfãos**: Componentes criados mas nunca importados ou renderizados
+2. **Funções mortas**: Funções declaradas que nunca são chamadas
+3. **Importações desnecessárias**: Importações que não são utilizadas
+4. **Estado não utilizado**: Variáveis de estado (useState) que nunca mudam ou nunca são lidas
+5. **Código comentado**: Código comentado sem explicação clara de por que foi mantido
+
+**Ações sugeridas:**
+- Sugerir a remoção desses elementos para melhorar a manutenibilidade
+- Explicar o impacto na performance e bundle size
+- Propor estratégias para evitar acúmulo de código morto no futuro
+
+---
+
+## 3. Melhorias no Sistema de Tipos TypeScript
+
+Examine o uso de tipos no projeto e identifique:
+
+1. **Uso excessivo de 'any'**: Substituir por tipos específicos
+2. **Props sem tipagem**: Props de componentes sem interfaces ou tipos definidos
+3. **Inconsistências**: Uso inconsistente de 'interface' vs 'type'
+4. **Tipos genéricos demais**: Tipos que poderiam ser mais específicos ou restritivos
+
+**Ações sugeridas:**
+- Sugerir melhorias para aproveitar melhor o sistema de tipos do TypeScript
+- Aumentar a segurança do código através de tipagem forte
+- Criar tipos compartilhados quando apropriado
+- Usar utility types do TypeScript quando relevante
+
+---
+
+## 4. Componentes React: Responsabilidade Única
+
+Identifique componentes React que violam o princípio de responsabilidade única:
+
+1. **Componentes grandes**: Componentes com mais de 250 linhas de código
+2. **Múltiplas responsabilidades**: Componentes que fazem muitas coisas diferentes
+3. **JSX complexo**: JSX complexo ou profundamente aninhado demais
+
+**Ações sugeridas:**
+- Sugerir como dividir componentes em componentes menores e mais focados
+- Explicar os benefícios para manutenção e legibilidade
+- Propor padrões de composição de componentes
+- Identificar oportunidades de criar componentes reutilizáveis
+
+---
+
+## 5. Gerenciamento de Estado
+
+Analise o gerenciamento de estado na aplicação e identifique:
+
+1. **Prop drilling**: Passar props através de muitos componentes
+2. **Estado mal posicionado**: Estado que deveria estar em um nível superior
+3. **Estado duplicado**: Estado duplicado em vários componentes
+4. **Context API mal utilizada**: Uso inadequado de Context API para dados que não precisam ser globais
+
+**Ações sugeridas:**
+- Sugerir melhorias usando Context API quando apropriado
+- Propor composição de componentes para evitar prop drilling
+- Avaliar necessidade de bibliotecas de gerenciamento de estado (Zustand, Redux, etc.)
+- Explicar quando cada abordagem é mais adequada
+
+---
+
+## 6. Uso Correto de Hooks React
+
+Analise o uso de hooks React no projeto e identifique:
+
+1. **Violações das regras de hooks**: Chamadas condicionais ou dentro de loops
+2. **Dependências incorretas**: Dependências ausentes ou desnecessárias em useEffect/useMemo/useCallback
+3. **Lógica complexa**: Lógica que poderia ser extraída para hooks personalizados
+4. **useState vs useReducer**: Uso excessivo de useState quando useReducer seria mais apropriado
+
+**Ações sugeridas:**
+- Sugerir melhorias para seguir as melhores práticas de hooks
+- Tornar o código mais previsível e testável
+- Criar hooks personalizados quando apropriado
+- Explicar o impacto de dependências incorretas
+
+---
+
+## 7. Separação de Lógica e Apresentação
+
+Examine a estrutura dos componentes React e identifique onde a separação pode ser melhorada:
+
+1. **Regras de negócio em UI**: Componentes de UI com regras de negócio embutidas
+2. **Chamadas de API em componentes**: Chamadas de API diretamente em componentes de apresentação
+3. **Padrão container/presentational**: Componentes que poderiam seguir este padrão
+
+**Ações sugeridas:**
+- Sugerir refatorações para melhorar a separação de responsabilidades
+- Tornar os componentes mais reutilizáveis e testáveis
+- Propor estrutura de pastas para separar containers e presentational components
+- Explicar como isso facilita testes e manutenção
+
+---
+
+## 8. Tratamento de Erros
+
+Analise o tratamento de erros na aplicação e identifique:
+
+1. **APIs sem tratamento**: Chamadas de API sem blocos try/catch ou tratamento de erros
+2. **Falhas silenciosas**: Operações assíncronas que podem falhar silenciosamente
+3. **Falta de feedback**: Falta de feedback ao usuário quando erros ocorrem
+4. **Erros apenas no console**: Erros registrados no console mas não tratados adequadamente
+
+**Ações sugeridas:**
+- Sugerir implementações de Error Boundaries do React
+- Propor estratégias para melhorar a experiência do usuário durante falhas
+- Criar componentes de tratamento de erro reutilizáveis
+- Implementar logging adequado de erros
+
+---
+
+## 9. Otimização de Performance
+
+Identifique problemas de performance e oportunidades de otimização:
+
+1. **Renderizações desnecessárias**: Componentes que renderizam frequentemente e poderiam usar React.memo()
+2. **Funções recriadas**: Funções criadas em cada renderização que deveriam usar useCallback()
+3. **Cálculos pesados**: Cálculos pesados que deveriam usar useMemo()
+4. **Listas grandes**: Listas grandes sem virtualização
+5. **Imagens não otimizadas**: Imagens sem otimização
+
+**Ações sugeridas:**
+- Sugerir melhorias concretas para cada problema encontrado
+- Explicar o impacto na performance de cada otimização
+- Propor ferramentas para medir performance (React DevTools Profiler)
+- Avaliar trade-offs entre otimização e complexidade
+
+---
+
+## 10. Estrutura de Arquivos e Organização
+
+Analise a estrutura de arquivos e pastas do projeto e identifique:
+
+1. **Inconsistências**: Inconsistências na organização (por tipo, por feature ou híbrida)
+2. **Dependências circulares**: Dependências circulares entre módulos
+3. **Importações desordenadas**: Importações desordenadas ou excessivamente longas
+4. **Arquivos muito grandes**: Arquivos muito grandes que deveriam ser divididos
+
+**Ações sugeridas:**
+- Sugerir melhorias para a estrutura do projeto seguindo boas práticas para React/TypeScript
+- Explicar como uma melhor organização facilita a manutenção a longo prazo
+- Propor padrões de organização (feature-based, layer-based, etc.)
+- Criar barrel exports (index.ts) quando apropriado
+
+---
+
+## 11. Acessibilidade (a11y)
+
+Avalie a acessibilidade da aplicação React e identifique:
+
+1. **Elementos sem rótulos**: Elementos interativos sem rótulos acessíveis
+2. **Imagens sem alt**: Imagens sem texto alternativo
+3. **HTML semântico incorreto**: Uso incorreto de elementos semânticos HTML
+4. **Contraste de cores**: Falha de contraste de cores
+5. **Navegação por teclado**: Componentes não navegáveis por teclado
+
+**Ações sugeridas:**
+- Sugerir correções para tornar a aplicação mais acessível
+- Seguir as diretrizes WCAG (Web Content Accessibility Guidelines)
+- Aplicar melhores práticas de desenvolvimento React acessível
+- Propor ferramentas de teste de acessibilidade
+
+---
+
+## 12. Cobertura e Qualidade de Testes
+
+Analise a cobertura e qualidade dos testes no projeto e identifique:
+
+1. **Componentes sem testes**: Componentes críticos sem testes
+2. **Testes superficiais**: Testes que apenas verificam renderização sem testar comportamento
+3. **Mocks inadequados**: Uso inadequado de mocks
+4. **Testes frágeis**: Testes que quebram facilmente
+
+**Ações sugeridas:**
+- Sugerir melhorias na estratégia de testes
+- Incluir testes unitários, de integração e end-to-end onde apropriado
+- Priorizar o que deve ser testado primeiro
+- Explicar como escrever testes mais robustos e significativos
+- Propor ferramentas e bibliotecas de teste adequadas
+
+---
+
+## Diretrizes Gerais de Análise
+
+- **Sempre fornecer contexto**: Explicar o "porquê" de cada sugestão, não apenas o "o quê"
+- **Priorizar impacto**: Focar primeiro em melhorias que tenham maior impacto na manutenibilidade e performance
+- **Ser construtivo**: Apontar problemas de forma construtiva, sempre sugerindo soluções
+- **Considerar trade-offs**: Avaliar prós e contras de cada refatoração proposta
+- **Manter consistência**: Sugerir padrões que mantenham consistência com o código existente
+- **Documentar decisões**: Quando apropriado, sugerir documentação para decisões arquiteturais importantes

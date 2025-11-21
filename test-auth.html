@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Authentication API Test</h1>
+    
+    <div>
+        <h2>Register</h2>
+        <button onclick="testRegister()">Test Register</button>
+    </div>
+    
+    <div>
+        <h2>Login</h2>
+        <button onclick="testLogin()">Test Login</button>
+    </div>
+    
+    <div>
+        <h2>Get Profile (Protected)</h2>
+        <button onclick="testGetProfile()">Test Get Profile</button>
+    </div>
+    
+    <div>
+        <h2>Response:</h2>
+        <pre id="response"></pre>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let accessToken = '';
+
+        async function testRegister() {
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'test12345',
+                        full_name: 'Test User'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    accessToken = data.accessToken;
+                    document.getElementById('response').innerHTML = 
+                        `<span class="success">✓ Register successful!</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    document.getElementById('response').innerHTML = 
+                        `<span class="error">✗ Register failed</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                document.getElementById('response').innerHTML = 
+                    `<span class="error">✗ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testLogin() {
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'test@example.com',
+                        password: 'test12345'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    accessToken = data.accessToken;
+                    document.getElementById('response').innerHTML = 
+                        `<span class="success">✓ Login successful!</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    document.getElementById('response').innerHTML = 
+                        `<span class="error">✗ Login failed</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                document.getElementById('response').innerHTML = 
+                    `<span class="error">✗ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testGetProfile() {
+            try {
+                if (!accessToken) {
+                    document.getElementById('response').innerHTML = 
+                        `<span class="error">✗ No access token. Please login first.</span>`;
+                    return;
+                }
+
+                const response = await fetch(`${API_URL}/profile`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    document.getElementById('response').innerHTML = 
+                        `<span class="success">✓ Profile retrieved!</span>\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    document.getElementById('response').innerHTML = 
+                        `<span class="error">✗ Get profile failed</span>\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                document.getElementById('response').innerHTML = 
+                    `<span class="error">✗ Error: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
